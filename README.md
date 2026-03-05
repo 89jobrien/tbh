@@ -26,14 +26,35 @@ Or download pre-built binaries from the releases page.
 
 ## Quick Start
 
-```bash
-# 1. Initialize workspace
-tbh init my-test --configs baseline,optimized
+### Interactive Mode (Recommended)
 
-# 2. Run your experiments (spawn agents manually via Claude Code Agent tool)
+```bash
+# 1. Initialize workspace (interactive prompts)
+tbh init
+
+# 2. Run your experiments (spawn agents manually)
 # ... agents run ...
 
-# 3. Record metrics as they complete
+# 3. Record metrics (interactive selection)
+tbh record timing
+
+# 4. Generate benchmark
+tbh benchmark --workspace my-test/iteration-1
+
+# 5. View report
+cat my-test/iteration-1/benchmark.md
+```
+
+### Non-Interactive Mode
+
+```bash
+# 1. Initialize workspace with flags
+tbh init my-test --configs baseline,optimized
+
+# 2. Run your experiments
+# ... agents run ...
+
+# 3. Record metrics with flags
 tbh record timing --run my-test/iteration-1/case-1/baseline --tokens 12500 --duration 15.2
 tbh record timing --run my-test/iteration-1/case-1/optimized --tokens 9800 --duration 11.8
 
@@ -45,6 +66,38 @@ cat my-test/iteration-1/benchmark.md
 ```
 
 ## Usage
+
+### Interactive Mode
+
+tbh supports interactive mode for a user-friendly experience:
+
+**Initialize Workspace Interactively:**
+```bash
+tbh init
+# or
+tbh init -i
+```
+
+You'll be prompted for:
+- Test workspace name
+- Configuration names (add as many as you want, minimum 2)
+
+**Record Metrics Interactively:**
+```bash
+tbh record timing
+# or
+tbh record timing -i
+```
+
+You'll be prompted to:
+- Select workspace from available workspaces
+- Select iteration
+- Select test case
+- Select configuration
+- Enter token count
+- Enter duration in seconds
+
+### Non-Interactive Mode
 
 ### Initialize Workspace
 
