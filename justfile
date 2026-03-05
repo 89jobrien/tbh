@@ -29,6 +29,11 @@ demo: clean build
     ./tbh record timing --run demo-workspace/iteration-1/test-case-2/baseline --tokens 14890 --duration 17.9
     ./tbh record timing --run demo-workspace/iteration-1/test-case-2/optimized --tokens 11950 --duration 13.8
     ./tbh record timing --run demo-workspace/iteration-1/test-case-2/experimental --tokens 9450 --duration 11.2
+    @echo "\n✓ Metrics recorded! Running benchmark aggregation..."
+    ./tbh benchmark --workspace demo-workspace/iteration-1
     @echo "\n✓ Demo complete! Workspace structure:"
     @tree -L 4 demo-workspace 2>/dev/null || find demo-workspace -type f -name "*.json"
-    @echo "\nNext: try interactive mode with './tbh record timing'"
+    @echo "\nGenerated files:"
+    @echo "  - demo-workspace/iteration-1/benchmark.json (machine-readable)"
+    @echo "  - demo-workspace/iteration-1/benchmark.md (human-readable)"
+    @echo "\nView the report: cat demo-workspace/iteration-1/benchmark.md"

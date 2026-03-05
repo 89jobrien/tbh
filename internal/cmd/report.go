@@ -1,9 +1,13 @@
 package cmd
 
 import (
+	"encoding/json"
 	"fmt"
+	"os"
 
 	"github.com/spf13/cobra"
+	"tbh/internal/report"
+	"tbh/internal/stats"
 )
 
 var (
@@ -41,14 +45,27 @@ func runReport(cmd *cobra.Command, args []string) error {
 	fmt.Printf("  Benchmark: %s\n", reportBenchmark)
 	fmt.Printf("  Output: %s\n", reportOutput)
 
-	// TODO: Implement report generation
-	// - Read benchmark.json
-	// - Generate markdown with:
-	//   - Summary section
-	//   - Results tables
-	//   - Per-test-case breakdown
-	//   - Recommendations based on deltas
-	// - Write to output file
+	// Read benchmark JSON
+	data, err := os.ReadFile(reportBenchmark)
+	if err != nil {
+		return fmt.Errorf("failed to read benchmark file: %w", err)
+	}
 
-	return fmt.Errorf("not yet implemented")
+	var results stats.BenchmarkResults
+	if err := json.Unmarshal(data, &results); err != nil {
+		return fmt.Errorf("failed to parse benchmark JSON: %w", err)
+	}
+
+	// Generate markdown report
+	markdown := report.GenerateMarkdown(&results)
+
+	// Write to output file
+	if err := os.WriteFile(reportOutput, []byte(markdown), 0644); err != nil {
+		return fmt.Errorf("failed to write report: %w", err)
+	}
+
+	fmt.Printf("\n✓ Report generated successfully!\n")
+	fmt.Printf("  Saved to: %s\n", reportOutput)
+
+	return nil
 }

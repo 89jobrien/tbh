@@ -121,7 +121,23 @@ Captures timing data immediately when agents complete.
 tbh benchmark --workspace <path>
 ```
 
-Aggregates results across test cases into statistical summary.
+Aggregates results across test cases into statistical summary. This command:
+- Scans all test cases in the iteration
+- Collects timing metrics from each configuration
+- Calculates mean and standard deviation for tokens and execution time
+- Computes deltas between configurations (vs baseline)
+- Outputs both `benchmark.json` (machine-readable) and `benchmark.md` (human-readable)
+
+Example output:
+```text
+baseline:
+  Tokens: 15062 ± 243
+  Time: 18.15s ± 0.35s
+
+optimized:
+  Tokens: 12065 ± 163 (-19.9%)
+  Time: 14.00s ± 0.28s (-22.9%)
+```
 
 ### Generate Report
 
@@ -129,7 +145,16 @@ Aggregates results across test cases into statistical summary.
 tbh report --benchmark <path>
 ```
 
-Creates human-readable markdown report with recommendations.
+Generates a markdown report from a benchmark.json file. Useful for:
+- Regenerating reports after editing benchmark data
+- Creating custom report formats
+- Sharing results with stakeholders
+
+The report includes:
+- Summary statistics table
+- Delta comparison vs baseline
+- Per-test-case breakdown
+- Automated recommendations based on results
 
 ## Development
 
