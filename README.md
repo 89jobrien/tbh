@@ -133,6 +133,52 @@ Creates human-readable markdown report with recommendations.
 
 ## Development
 
+### Using Just (Recommended)
+
+This project includes a [justfile](https://github.com/casey/just) for common development tasks.
+
+**Quick Start:**
+```bash
+# Install just: brew install just (macOS) or cargo install just
+
+# Show all available commands
+just
+
+# Build the project
+just build
+
+# Run the interactive demo
+just demo
+
+# Run all checks (format, lint, test)
+just check
+
+# Quick build and version check
+just quick
+```
+
+**Common Commands:**
+```bash
+just build          # Build the tbh binary
+just test           # Run tests
+just test-coverage  # Run tests with coverage report
+just clean          # Clean build artifacts and test workspaces
+just fmt            # Format code
+just lint           # Run linter
+just install        # Install to $GOPATH/bin
+
+just demo           # Full interactive demo with sample data
+just demo-init      # Try interactive workspace creation
+just demo-record    # Try interactive metric recording
+
+just tree           # Show project structure
+just pre-commit     # Run all checks before committing
+```
+
+### Manual Commands
+
+If you prefer not to use just:
+
 ```bash
 # Build
 go build -o tbh ./cmd/tbh
